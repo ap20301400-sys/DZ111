@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирование места</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h2>Бронирование рабочего места</h2>
+    <form id="bookingForm">
+
+      <!-- Тарифы -->
+      <div class="section">
+        <label class="section-title">1. Выберите тариф</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="tariff" value="open_space" data-price="300" checked>
+            <span>Open Space — 300 ₽/час</span>
+            <span class="hint">(Доступ к свободному столу)</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="tariff" value="private_office" data-price="800">
+            <span>Private Office — 800 ₽/час</span>
+            <span class="hint">(Отдельный кабинет)</span>
+          </label>
+
+          <label class="radio-label">
+            <input type="radio" name="tariff" value="meeting_room" data-price="1200">
+            <span>Meeting Room — 1200 ₽/час</span>
+            <span class="hint">(Переговорная комната)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Детали -->
+      <div class="section">
+        <label class="section-title">2. Детали аренды</label>
+        <div class="fields-inline">
+          <div class="field">
+            <label for="bookingDate">Дата</label>
+            <input type="date" id="bookingDate" required>
+          </div>
+
+          <div class="field">
+            <label for="bookingTime">Время</label>
+            <input type="time" id="bookingTime" required>
+          </div>
+
+          <div class="field">
+            <label for="duration">Кол-во часов</label>
+            <input type="number" id="duration" min="1" max="24" value="1" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Опции -->
+      <div class="section">
+        <label class="section-title">3. Дополнительно</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="addons" value="access_24_7" data-price="500">
+            <span>Доступ 24/7 (+500 ₽)</span>
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" name="addons" value="parking" data-price="300">
+            <span>Парковочное место (+300 ₽)</span>
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" name="addons" value="coffee" data-price="200">
+            <span>Безлимитный кофе (+200 ₽)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Итог -->
+      <div class="total-block">
+        <span>Итоговая сумма:</span>
+        <strong id="totalAmount">300 ₽</strong>
+      </div>
+
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
